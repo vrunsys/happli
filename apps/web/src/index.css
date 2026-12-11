@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
+@import "@fontsource/dm-mono/400.css";
+@import "@fontsource/dm-mono/500.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', sans-serif;
+    --font-sans: 'Figtree Variable', 'Figtree', system-ui, sans-serif;
+    --font-mono: 'DM Mono', ui-monospace, monospace;
+
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+
+    /* Happli extras: body text, quiet labels, raised hover rows, strong lines */
+    --color-body: var(--body);
+    --color-subtle: var(--subtle);
+    --color-raised: var(--raised);
+    --color-line-strong: var(--line-strong);
+
+    /* Square corners everywhere: --radius is 0, so every size is 0 */
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Happli is dark-only: the same palette applies with or without the .dark class */
+:root,
+.dark {
+    color-scheme: dark;
+
+    --background: #0f0f0f;          /* page */
+    --foreground: #ffffff;          /* headings, main text */
+    --card: #1a1a1a;                /* cards, panels, inputs */
+    --card-foreground: #ffffff;
+    --popover: #1a1a1a;
+    --popover-foreground: #ffffff;
+
+    --primary: #ffffff;             /* main buttons: white with black text */
+    --primary-foreground: #0f0f0f;
+    --secondary: #262626;           /* chips, secondary buttons */
+    --secondary-foreground: #ffffff;
+    --muted: #1f1f1f;               /* selected nav item, hover rows */
+    --muted-foreground: #a3a3a3;    /* secondary text */
+    --accent: #262626;              /* hover on ghost buttons */
+    --accent-foreground: #ffffff;
+
+    --destructive: oklch(0.704 0.191 22.216); /* the only colour: errors and delete */
+
+    --border: rgb(255 255 255 / 8%);  /* card and divider lines */
+    --input: #333333;                 /* input and outline-button borders */
+    --ring: #737373;                  /* focus ring */
+
+    --chart-1: #ffffff;
+    --chart-2: #d4d4d4;
+    --chart-3: #a3a3a3;
+    --chart-4: #737373;
+    --chart-5: #4a4a4a;
+
+    --radius: 0rem;
+
+    --sidebar: #141414;
+    --sidebar-foreground: #ffffff;
+    --sidebar-primary: #ffffff;
+    --sidebar-primary-foreground: #0f0f0f;
+    --sidebar-accent: #1f1f1f;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: rgb(255 255 255 / 6%);
+    --sidebar-ring: #737373;
+
+    --body: #d4d4d4;        /* long text: summaries, descriptions */
+    --subtle: #8f8f8f;      /* timestamps, captions, meta lines */
+    --raised: #1f1f1f;      /* list row hover */
+    --line-strong: #333333; /* dashed "missing skill" chips, strong dividers */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading font-normal tracking-tight;
+  }
+  code, kbd, samp, pre {
+    @apply font-mono;
+  }
+  ::placeholder {
+    color: #737373;
+  }
+}

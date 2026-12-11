@@ -1,0 +1,15 @@
+{
+  "name": "happli",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun run --parallel --filter './apps/*' dev",
+    "dev:web": "bun run --filter @repo/web dev",
+    "dev:backend": "bun run --filter @repo/backend dev",
+    "build": "bun run --filter './apps/*' build",
+    "typecheck": "bun run --filter './apps/*' typecheck"
+  }
+}
